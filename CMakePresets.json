@@ -1,0 +1,69 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "debug-clang",
+      "displayName": "Debug - Clang",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    },
+    {
+      "name": "release-clang",
+      "displayName": "Release - Clang",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug-clang",
+      "displayName": "Build Debug - Clang",
+      "configurePreset": "debug-clang"
+    },
+    {
+      "name": "release-clang",
+      "displayName": "Build Release - Clang",
+      "configurePreset": "release-clang"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug",
+      "displayName": "Configure + Build Debug",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "debug-clang"
+        },
+        {
+          "type": "build",
+          "name": "debug-clang"
+        }
+      ]
+    },
+    {
+      "name": "release",
+      "displayName": "Configure + Build Release",
+      "steps": [
+        {
+          "type": "configure",
+          "name": "release-clang"
+        },
+        {
+          "type": "build",
+          "name": "release-clang"
+        }
+      ]
+    }
+  ]
+}
